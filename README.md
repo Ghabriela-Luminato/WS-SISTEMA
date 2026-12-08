@@ -4,25 +4,13 @@
 
 
 ### Tela de Login
-![Login](./screenshots/login.png)
+
 
 ### Dashboard
 ![Dashboard](./screenshots/dashboard.png)
 
 ### Ordens de Serviço
 ![Ordens de Serviço](./screenshots/ordens-servico.png)
-
-### Pré-Impressão
-![Pré-Impressão](./screenshots/pre-impressao.png)
-
-### Impressão
-![Impressão](./screenshots/impressao.png)
-
-### Corte
-![Corte](./screenshots/corte.png)
-
-### Expedição
-![Expedição](./screenshots/expedicao.png)
 
 ### Avaliação dos Processos
 ![Avaliação](./screenshots/avaliacao.png)
