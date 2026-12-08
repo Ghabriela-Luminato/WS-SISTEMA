@@ -1,0 +1,21 @@
+body{
+  margin:0;
+  font-family:Segoe UI, Arial, sans-serif;
+  background:#eef2f6;
+}
+.conteudo{
+  margin-left:260px;
+  margin-top:65px; /* altura do header */
+  min-height:calc(100vh - 65px);
+  padding:20px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .conteudo {
+    margin-left: 0;
+    margin-top: 65px;
+    padding: 12px;
+    min-height: calc(100vh - 65px);
+  }
+}

@@ -1,0 +1,175 @@
+.header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+
+  background: #03132b;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 25px;
+
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.menu-btn{
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.header-logo{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.header-logo img{
+  height: 48px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-top: 15px; /* desce um pouco a logo */
+}
+
+.user-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 8px 12px;
+
+ background: transparent;
+
+
+  border-radius: 14px;
+
+  backdrop-filter: blur(8px);
+}
+
+.user-avatar {
+  font-size: 38px;
+  color: #ffffff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.user-role {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.3px;
+}
+
+.logout-btn {
+  min-width: 92px;
+  height: 38px;
+  padding: 0 12px;
+
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+}
+
+.logout-btn span {
+  display: inline-block;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  transform: translateY(-2px);
+}
+
+.logout-btn:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0 10px;
+    height: 60px;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .header-logo img {
+    height: 40px;
+    margin-top: 0;
+  }
+
+  .user-panel {
+    padding: 4px 6px;
+    gap: 6px;
+    max-width: calc(100% - 80px);
+  }
+
+  .user-avatar {
+    font-size: 30px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .user-info {
+    min-width: 0;
+  }
+
+  .user-name {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .user-role {
+    display: none;
+  }
+
+  .logout-btn {
+    min-width: 76px;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}

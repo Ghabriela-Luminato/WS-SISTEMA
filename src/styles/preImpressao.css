@@ -1,0 +1,173 @@
+/* CONTAINER GERAL DA PÁGINA (AO LADO DA SIDEBAR) */
+.os-conteudo-wrapper {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* CONTAINER DO TOPO - IGUAL AO DA TELA ANTERIOR */
+.os-header-flex {
+  background: white;
+  padding: 20px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.06);
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.os-titulo-principal {
+  margin: 0 !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #1e293b;
+}
+
+/* ÁREA DE CONTEÚDO */
+.os-corpo-pagina {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+/* BARRA DE PESQUISA */
+#filtro {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  margin-bottom: 30px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+/* GRID DOS CARDS */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  width: 100%;
+}
+
+/* CARD COM BORDA SUPERIOR ROXA (PRÉ-IMPRESSÃO) */
+.card-pre {
+  position: relative;
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.05);
+  border-top: 6px solid #3e6192; /* Roxo padrão da pré-impressão */
+  box-sizing: border-box;
+}
+
+.titulo {
+  font-weight: 700;
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #1e293b;
+}
+
+.campo {
+  margin: 6px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+.os-vazia-texto {
+  grid-column: 1 / -1;
+  color: #64748b;
+  font-size: 15px;
+  font-style: italic;
+}
+/* ==========================================
+   BOTÕES DE AÇÃO DOS CARDS (MONOCROMÁTICO AZUL)
+   ========================================== */
+.icones {
+  position: absolute;
+  top: -16px;
+  right: 15px;
+  display: flex;
+  gap: 8px;
+}
+
+.iconeBtn {
+  width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  max-height: 36px !important;
+  border-radius: 50% !important;
+  border: none !important;
+  color: white !important;
+  cursor: pointer;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  
+  /* Cor base azul padrão para todos os botões da OS */
+  background: #0b6efd !important; 
+}
+
+.iconeBtn svg {
+  width: 15px !important;
+  max-width: 15px !important;
+  height: 15px !important;
+  max-height: 15px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* Efeito Hover moderno idêntico para todos */
+.iconeBtn:hover {
+  background: #0056b3 !important; /* Azul mais escuro ao passar o mouse */
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Caso você queira manter as classes no seu JSX sem precisar apagá-las */
+.btn-voltar-os, .btn-avancar-os, .btn-excluir-os {
+  background: #0b6efd !important;
+}
+
+@media (max-width: 768px) {
+  .os-header-flex {
+    padding: 14px 16px;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+
+  .os-titulo-principal {
+    font-size: 20px !important;
+  }
+
+  .os-corpo-pagina {
+    padding: 14px;
+  }
+
+  .lista {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card-pre {
+    padding: 16px;
+  }
+
+  .titulo {
+    padding-right: 0;
+  }
+
+  .icones {
+    top: 12px;
+    right: 12px;
+  }
+}
