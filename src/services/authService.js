@@ -1,3 +1,5 @@
+import { supabase } from "../lib/supabase";
+
 let usuarioAtual = null;
 let usuariosCache = [];
 
@@ -143,7 +145,31 @@ export function getCurrentUser() {
 }
 
 export async function login(usuario, senha, codigoAdmin) {
-  const usuariosLocais = sincronizarCacheUsuarios();
+  let usuariosLocais = sincronizarCacheUsuarios();
+
+  if (supabase) {
+    const { data, error } = await supabase
+      .from("usuarios")
+      .select("*");
+
+    if (!error && Array.isArray(data)) {
+      const usuariosRemotos = data.map((item) => normalizarUsuario({
+        id: item.id,
+        usuario: item.usuario,
+        senha: item.senha,
+        setores: item.setores,
+        setor: item.setor,
+        nome_exibicao: item.nome_exibicao,
+        codigo_admin: item.codigo_admin,
+        foto_perfil: item.foto_perfil,
+        ativo: item.ativo,
+        criado_em: item.criado_em,
+      }));
+
+      if (usuariosRemotos.length > 0) usuariosLocais = usuariosRemotos;
+    }
+  }
+
   const usuarioLocal = buscarUsuarioPorLogin(usuariosLocais, usuario);
 
   if (!usuarioLocal || usuarioLocal.senha !== senha || usuarioLocal.ativo === false) {
@@ -163,7 +189,33 @@ export async function login(usuario, senha, codigoAdmin) {
 }
 
 export async function listarUsuarios() {
-  return sincronizarCacheUsuarios();
+  if (!supabase) return sincronizarCacheUsuarios();
+
+  const { data, error } = await supabase
+    .from("usuarios")
+    .select("*")
+    .order("criado_em", { ascending: false });
+
+  if (error) return sincronizarCacheUsuarios();
+
+  const usuariosRemotos = (data || []).map((item) => normalizarUsuario({
+    id: item.id,
+    usuario: item.usuario,
+    senha: item.senha,
+    setores: item.setores,
+    setor: item.setor,
+    nome_exibicao: item.nome_exibicao,
+    codigo_admin: item.codigo_admin,
+    foto_perfil: item.foto_perfil,
+    ativo: item.ativo,
+    criado_em: item.criado_em,
+  }));
+
+  usuariosCache = usuariosRemotos.length > 0
+    ? usuariosRemotos
+    : lerUsuariosLocais().map(normalizarUsuario);
+  salvarUsuariosLocais(usuariosCache);
+  return usuariosCache;
 }
 
 export async function cadastrarUsuario(payload) {
@@ -183,6 +235,23 @@ export async function cadastrarUsuario(payload) {
 
   usuariosCache = [usuarioCriado, ...usuariosLocais];
   salvarUsuariosLocais(usuariosCache);
+
+  if (supabase) {
+    const { error } = await supabase.from("usuarios").insert({
+      id: usuarioCriado.id,
+      usuario: usuarioCriado.usuario,
+      senha: usuarioCriado.senha,
+      setores: usuarioCriado.setores,
+      setor: usuarioCriado.setor,
+      nome_exibicao: usuarioCriado.nome_exibicao,
+      codigo_admin: usuarioCriado.codigo_admin,
+      foto_perfil: usuarioCriado.foto_perfil || null,
+      ativo: usuarioCriado.ativo,
+      criado_em: usuarioCriado.criado_em,
+    });
+    if (error) throw new Error("Usuário criado localmente, mas não foi possível salvá-lo no banco de dados.");
+  }
+
   return usuarioCriado;
 }
 
@@ -201,6 +270,23 @@ export async function atualizarUsuario(id, payload) {
   salvarUsuariosLocais(usuariosCache);
 
   const usuarioAtualizado = usuariosCache.find((u) => u.id === id) || null;
+
+  if (supabase && usuarioAtualizado) {
+    const { error } = await supabase.from("usuarios").upsert({
+      id: usuarioAtualizado.id,
+      usuario: usuarioAtualizado.usuario,
+      senha: usuarioAtualizado.senha,
+      setores: usuarioAtualizado.setores,
+      setor: usuarioAtualizado.setor,
+      nome_exibicao: usuarioAtualizado.nome_exibicao,
+      codigo_admin: usuarioAtualizado.codigo_admin,
+      foto_perfil: usuarioAtualizado.foto_perfil || null,
+      ativo: usuarioAtualizado.ativo,
+      criado_em: usuarioAtualizado.criado_em,
+    });
+    if (error) throw new Error("Não foi possível atualizar o usuário no banco de dados.");
+  }
+
   if (usuarioAtual && usuarioAtual.id === id) {
     salvarSessao(usuarioAtualizado);
   }
@@ -211,6 +297,12 @@ export async function atualizarUsuario(id, payload) {
 export async function removerUsuario(id) {
   usuariosCache = sincronizarCacheUsuarios().filter((u) => u.id !== id);
   salvarUsuariosLocais(usuariosCache);
+
+  if (supabase) {
+    const { error } = await supabase.from("usuarios").delete().eq("id", id);
+    if (error) throw new Error("Não foi possível remover o usuário no banco de dados.");
+  }
+
   return true;
 }
 
