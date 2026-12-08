@@ -1,8 +1,8 @@
 import "../styles/dashboard.css";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { getCurrentUser } from "../services/authService";
-import { buscarOrdens } from "../services/osService";
+import { useOrdens } from "../hooks/useOrdens";
 import {
   Chart as ChartJS,
   ArcElement,
@@ -25,7 +25,7 @@ ChartJS.register(
 );
 
 export default function Dashboard() {
-  const [dados, setDados] = useState([]);
+  const { ordens: dados } = useOrdens();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -69,13 +69,7 @@ export default function Dashboard() {
       return;
     }
 
-    // Se passou na trava (é Administrador), carrega o painel normalmente
-    const carregarOrdens = async () => {
-      const ordens = await buscarOrdens();
-      setDados(ordens);
-    };
-
-    carregarOrdens();
+    // Os dados do painel são sincronizados pelo hook compartilhado.
   }, [navigate]);
 
   // Contadores estruturados para alimentar os gráficos

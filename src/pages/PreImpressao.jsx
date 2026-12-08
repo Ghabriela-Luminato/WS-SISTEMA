@@ -1,27 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { FaRotateLeft, FaArrowRight, FaTrash } from "react-icons/fa6";
 import "../styles/preImpressao.css";
-import { buscarOrdens, salvarOrdens, registrarHistorico } from "../services/osService";
+import { registrarHistorico } from "../services/osService";
 import { getCurrentUser } from "../services/authService";
+import { useOrdens } from "../hooks/useOrdens";
 
 export default function PreImpressao() {
   const [filtro, setFiltro] = useState("");
-  const [ordens, setOrdens] = useState([]);
-
-  useEffect(() => {
-    const carregar = async () => {
-      const dados = await buscarOrdens();
-      setOrdens(dados);
-    };
-
-    carregar();
-  }, []);
-
-  useEffect(() => {
-    if (ordens.length >= 0) {
-      salvarOrdens(ordens).catch(() => {});
-    }
-  }, [ordens]);
+  const { ordens, atualizarOrdens } = useOrdens();
 
   const registrarAcaoNoHistorico = async (nomeSetor, acaoFeita, codigoDaOS) => {
     const usuarioLogado = getCurrentUser();
@@ -36,15 +22,11 @@ export default function PreImpressao() {
     await registrarHistorico(novoLog);
   };
 
-  const salvarDados = (novasOrdens) => {
-    setOrdens(novasOrdens);
-  };
-
   const handleVoltar = async (indexOriginal) => {
     const novasOrdens = [...ordens];
     const osAlvo = novasOrdens[indexOriginal];
     osAlvo.status = "os";
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Pré-Impressão", "Retornou OS para Fila", osAlvo.codigo);
   };
 
@@ -52,7 +34,7 @@ export default function PreImpressao() {
     const novasOrdens = [...ordens];
     const osAlvo = novasOrdens[indexOriginal];
     osAlvo.status = "producao";
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Pré-Impressão", "Avançou OS", osAlvo.codigo);
   };
 
@@ -60,7 +42,7 @@ export default function PreImpressao() {
     if (!window.confirm("Excluir esta OS?")) return;
     const osExcluida = ordens[indexOriginal];
     const novasOrdens = ordens.filter((_, i) => i !== indexOriginal);
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Pré-Impressão", "Excluiu OS", osExcluida.codigo);
   };
 

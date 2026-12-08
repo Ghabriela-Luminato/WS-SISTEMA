@@ -1,27 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { FaCheck, FaXmark, FaRotateLeft, FaTrash } from "react-icons/fa6";
 import "../styles/expedicao.css";
-import { buscarOrdens, salvarOrdens, registrarHistorico } from "../services/osService";
+import { registrarHistorico } from "../services/osService";
 import { getCurrentUser } from "../services/authService";
+import { useOrdens } from "../hooks/useOrdens";
 
 export default function Expedicao() {
   const [filtro, setFiltro] = useState("");
-  const [ordens, setOrdens] = useState([]);
-
-  useEffect(() => {
-    const carregar = async () => {
-      const dados = await buscarOrdens();
-      setOrdens(dados);
-    };
-
-    carregar();
-  }, []);
-
-  useEffect(() => {
-    if (ordens.length >= 0) {
-      salvarOrdens(ordens).catch(() => {});
-    }
-  }, [ordens]);
+  const { ordens, atualizarOrdens } = useOrdens();
 
   const registrarAcaoNoHistorico = async (acaoFeita, codigoDaOS) => {
     const usuarioLogado = getCurrentUser();
@@ -36,15 +22,11 @@ export default function Expedicao() {
     await registrarHistorico(novoLog);
   };
 
-  const salvarDados = (novasOrdens) => {
-    setOrdens(novasOrdens);
-  };
-
   const handleEntregue = async (indexOriginal) => {
     const novasOrdens = [...ordens];
     const osAlvo = novasOrdens[indexOriginal];
     osAlvo.status = "finalizado";
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Entregue", osAlvo.codigo);
   };
 
@@ -52,7 +34,7 @@ export default function Expedicao() {
     const novasOrdens = [...ordens];
     const osAlvo = novasOrdens[indexOriginal];
     osAlvo.status = "corte";
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Não Entregue", osAlvo.codigo);
   };
 
@@ -60,7 +42,7 @@ export default function Expedicao() {
     const novasOrdens = [...ordens];
     const osAlvo = novasOrdens[indexOriginal];
     osAlvo.status = "corte";
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Retornou OS para Corte", osAlvo.codigo);
   };
 
@@ -68,7 +50,7 @@ export default function Expedicao() {
     if (!window.confirm("Excluir esta OS?")) return;
     const osExcluida = ordens[indexOriginal];
     const novasOrdens = ordens.filter((_, i) => i !== indexOriginal);
-    salvarDados(novasOrdens);
+    await atualizarOrdens(novasOrdens);
     await registrarAcaoNoHistorico("Excluiu OS", osExcluida.codigo);
   };
 

@@ -1,8 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { FaPlus, FaPen, FaTrash, FaArrowRight, FaTimes } from "react-icons/fa";
 import "../styles/ordemServico.css";
-import { buscarOrdens, salvarOrdens, registrarHistorico } from "../services/osService";
+import { registrarHistorico } from "../services/osService";
 import { getCurrentUser } from "../services/authService";
+import { useOrdens } from "../hooks/useOrdens";
 
 export default function OrdemServico() {
   const [mostrarModal, setMostrarModal] = useState(false);
@@ -18,22 +19,7 @@ export default function OrdemServico() {
     observacao: ""
   });
 
-  const [ordens, setOrdens] = useState([]);
-
-  useEffect(() => {
-    const carregar = async () => {
-      const dados = await buscarOrdens();
-      setOrdens(dados);
-    };
-
-    carregar();
-  }, []);
-
-  useEffect(() => {
-    if (ordens.length >= 0) {
-      salvarOrdens(ordens).catch(() => {});
-    }
-  }, [ordens]);
+  const { ordens, atualizarOrdens } = useOrdens();
 
   // CORREÇÃO CRÍTICA: FUNÇÃO DE REGISTRO QUE PEGA RIGOROSAMENTE O SETOR DO FUNCIONÁRIO
   const registrarAcaoNoHistorico = async (acaoFeita, codigoDaOS) => {
@@ -66,12 +52,12 @@ export default function OrdemServico() {
     if (editIndex !== null) {
       const novasOrdens = [...ordens];
       novasOrdens[editIndex] = { ...novasOrdens[editIndex], ...form };
-      setOrdens(novasOrdens);
+      await atualizarOrdens(novasOrdens);
       await registrarAcaoNoHistorico("Editou OS", novasOrdens[editIndex].codigo);
     } else {
       const codigoGerado = gerarCodigo();
       const novaOS = { ...form, codigo: codigoGerado, status: "os" };
-      setOrdens((prev) => [...prev, novaOS]);
+      await atualizarOrdens((prev) => [...prev, novaOS]);
       await registrarAcaoNoHistorico("Criou Nova OS", codigoGerado);
     }
     setMostrarModal(false);
@@ -95,7 +81,7 @@ export default function OrdemServico() {
   const handleExcluir = async (index) => {
     if (!window.confirm("Excluir esta OS?")) return;
     const osExcluida = ordens[index];
-    setOrdens(ordens.filter((_, i) => i !== index));
+    await atualizarOrdens(ordens.filter((_, i) => i !== index));
     await registrarAcaoNoHistorico("Excluiu OS", osExcluida.codigo);
   };
 
@@ -104,7 +90,7 @@ export default function OrdemServico() {
     const os = novasOrdens[index];
     if (os.status === "os") {
       os.status = "pre";
-      setOrdens(novasOrdens);
+      await atualizarOrdens(novasOrdens);
       await registrarAcaoNoHistorico("Avançou OS", os.codigo);
     }
   };
