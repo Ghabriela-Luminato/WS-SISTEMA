@@ -3,9 +3,6 @@
 ## Preview
 
 
-### Tela de Login
-
-
 ### Dashboard
 ![Dashboard](./screenshots/dashboard.png)
 
