@@ -87,14 +87,14 @@
   top: -16px;
   right: 15px;
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .iconeBtn {
-  width: 34px !important;
-  max-width: 34px !important;
-  height: 34px !important;
-  max-height: 34px !important;
+  width: 36px !important;
+  max-width: 36px !important;
+  height: 36px !important;
+  max-height: 36px !important;
   border-radius: 50% !important;
   border: none !important;
   color: white !important;
@@ -110,10 +110,10 @@
 }
 
 .iconeBtn svg {
-  width: 14px !important;
-  max-width: 14px !important;
-  height: 14px !important;
-  max-height: 14px !important;
+  width: 15px !important;
+  max-width: 15px !important;
+  height: 15px !important;
+  max-height: 15px !important;
   display: block !important;
   flex-shrink: 0 !important;
 }

@@ -41,8 +41,7 @@ export default function Sidebar({ menuAberto }) {
       }
     }
 
-    async function atualizarContadores() {
-      const dados = await buscarOrdens();
+    function contarOrdens(dados) {
       let osInicial = 0; 
       let pre = 0; 
       let impressao = 0; 
@@ -61,11 +60,23 @@ export default function Sidebar({ menuAberto }) {
       setContadores({ osInicial, pre, impressao, corte, expedicao });
     }
 
+    async function atualizarContadores() {
+      const dados = await buscarOrdens();
+      contarOrdens(dados);
+    }
+
+    const atualizarContadoresImediatamente = (evento) => {
+      const dados = evento.detail?.ordens;
+      if (Array.isArray(dados)) contarOrdens(dados);
+    };
+
     atualizarContadores();
     const intervalo = setInterval(atualizarContadores, 3000);
+    window.addEventListener("ordens-atualizando", atualizarContadoresImediatamente);
 
     return () => {
       clearInterval(intervalo);
+      window.removeEventListener("ordens-atualizando", atualizarContadoresImediatamente);
     };
   }, []);
 

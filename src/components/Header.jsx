@@ -26,10 +26,10 @@ export default function Header({ toggleMenu }) {
       const nomeExibido = getNomeExibicaoUsuario(dadosSessao);
       setUsuario(nomeExibido);
       
-      if (Array.isArray(dadosSessao.setores) && dadosSessao.setores.length > 0) {
-        setSetor(dadosSessao.setores.join(" · "));
-      } else if (dadosSessao.setor && typeof dadosSessao.setor === "string") {
+      if (dadosSessao.setor && typeof dadosSessao.setor === "string") {
         setSetor(dadosSessao.setor);
+      } else if (dadosSessao.setores && dadosSessao.setores.length > 0) {
+        setSetor(dadosSessao.setores[0]);
       } else {
         setSetor("Administrador");
       }

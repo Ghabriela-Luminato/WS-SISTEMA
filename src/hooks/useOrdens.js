@@ -35,6 +35,9 @@ export function useOrdens() {
 
     revisaoRef.current += 1;
     aplicarOrdens(novasOrdens);
+    window.dispatchEvent(new CustomEvent("ordens-atualizando", {
+      detail: { ordens: novasOrdens },
+    }));
 
     const salvar = () => salvarOrdens(novasOrdens).then(() => {
       window.dispatchEvent(new Event(EVENTO_ORDENS_ATUALIZADAS));
