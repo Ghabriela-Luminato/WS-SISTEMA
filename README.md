@@ -27,7 +27,7 @@ A aplicação permite acompanhar o andamento dos pedidos, organizar as atividade
 
 O desenvolvimento foi realizado utilizando React, JavaScript e CSS, com integração ao Supabase para armazenamento e gerenciamento dos dados.
 
-Além da programação, participei da construção da interface e da organização das páginas e componentes da aplicação.
+
 
 ---
 
@@ -121,24 +121,7 @@ Foram estruturadas três tabelas principais:
 
 O sistema também utiliza o LocalStorage como alternativa para armazenamento local quando o Supabase não está configurado ou disponível para determinadas consultas.
 
-### Configuração do Supabase
 
-1. Crie um projeto no Supabase.
-2. Acesse as configurações do projeto e obtenha a URL e a chave de acesso.
-3. Crie um arquivo `.env` na raiz do projeto.
-4. Adicione as seguintes variáveis:
-
-```env
-VITE_SUPABASE_URL=sua_url_supabase
-VITE_SUPABASE_ANON_KEY=sua_chave_anon
-```
-
-5. Acesse o SQL Editor do Supabase.
-6. Execute o conteúdo do arquivo `supabase-migration.sql` para criar as tabelas necessárias.
-
-**Observação:** as políticas de acesso do SQL fornecido são permissivas e precisam ser revisadas antes de utilizar o sistema em produção com dados reais.
-
----
 
 ## Como Executar o Projeto
 
@@ -292,4 +275,3 @@ O **Controle de Dados WS** representa uma experiência importante na minha traje
 
 **Ghabriela de Oliveira Santos Luminato**
 
-Projeto desenvolvido durante minha participação no **Grupo de Projeto (GP) do SENAI**.
